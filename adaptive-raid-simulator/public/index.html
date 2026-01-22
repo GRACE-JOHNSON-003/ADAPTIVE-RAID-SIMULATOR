@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Adaptive RAID Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Adaptive RAID Simulator</h1>
+      <p>AI-Driven Fault Prediction &amp; Automated Recovery</p>
+    </header>
+
+    <main>
+      <section class="top-grid">
+        <!-- RAID configuration -->
+        <div class="card">
+          <h2>RAID Configuration</h2>
+          <div class="form-row">
+            <label for="raidLevel">RAID Level:</label>
+            <select id="raidLevel">
+              <option value="RAID 0">RAID 0</option>
+              <option value="RAID 1">RAID 1</option>
+              <option value="RAID 5" selected>RAID 5</option>
+              <option value="RAID 6">RAID 6</option>
+              <option value="RAID 10">RAID 10</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="numDisks">Number of Disks:</label>
+            <input
+              type="number"
+              id="numDisks"
+              min="3"
+              value="5"
+              step="1"
+            />
+          </div>
+
+          <button id="btnCreateRaid" class="btn primary">
+            Create RAID Array
+          </button>
+        </div>
+
+        <!-- Fault simulation & recovery -->
+        <div class="card">
+          <h2>Fault Simulation &amp; Recovery</h2>
+
+          <div class="form-row">
+            <label for="diskId">Select Disk ID:</label>
+            <input
+              type="number"
+              id="diskId"
+              min="1"
+              value="1"
+              step="1"
+            />
+          </div>
+
+          <div class="btn-row">
+            <button id="btnSimFail" class="btn danger">
+              Simulate Disk Failure
+            </button>
+            <button id="btnPredict" class="btn warn">
+              Run AI Prediction
+            </button>
+            <button id="btnAutoRecover" class="btn success">
+              Auto Recover
+            </button>
+          </div>
+
+          <p id="statusMessage" class="status-text">
+            No operations performed yet.
+          </p>
+        </div>
+      </section>
+
+      <!-- Disk view -->
+      <section class="card">
+        <h2>RAID Disk View</h2>
+        <div id="diskContainer" class="disk-grid">
+          <!-- disks rendered here -->
+        </div>
+      </section>
+
+      <!-- Event log -->
+      <section class="card">
+        <h2>Event Log</h2>
+        <div id="eventLog" class="event-log">
+          <!-- log entries rendered here -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Capstone Project · Grace Johnson</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
